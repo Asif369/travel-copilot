@@ -1,3 +1,9 @@
+
+import MealPlanSelector from "../components/quote/MealPlanSelector";
+import HotelSelector from "../components/quote/HotelSelector";
+import DestinationDisplay from "../components/quote/DestinationDisplay";
+import ItinerarySelector from "../components/quote/ItinerarySelector";
+import CustomerForm from "../components/quote/CustomerForm";
 import { addHeader } from "../components/pdf/Header";
 import { useState } from "react";
 import Layout from "../components/Layout";
@@ -289,95 +295,29 @@ trip.notes.forEach((item) => {
       <p style={{ fontSize: "18px", marginBottom: "30px" }}>
         Generate quotations in seconds.
       </p>
-<select
-value={selectedTrip}
-onChange={(e) => setSelectedTrip(e.target.value)}
-style={{
-width: "350px",
-padding: "12px",
-marginBottom: "15px",
-display: "block"
-}}
->
-
-<option value="">Select Itinerary</option>
-
-{itineraries.map((trip) => (
-<option key={trip.id} value={trip.id}>
-{trip.title}
-</option>
-))}
-
-</select>
-      <input
-value={customer}
-onChange={(e)=>setCustomer(e.target.value)}
-placeholder="Customer Name"
-style={{
-width:"350px",
-padding:"12px",
-marginBottom:"15px",
-display:"block"
-}}
+<ItinerarySelector
+  itineraries={itineraries}
+  selectedTrip={selectedTrip}
+  setSelectedTrip={setSelectedTrip}
+/>
+      <CustomerForm
+    customer={customer}
+    setCustomer={setCustomer}
 />
 
-      <input
-  value={trip ? trip.destination : ""}
-  readOnly
-  placeholder="Destination"
-  style={{
-    width: "350px",
-    padding: "12px",
-    marginBottom: "15px",
-    display: "block"
-  }}
+      <DestinationDisplay trip={trip} />
+
+  <HotelSelector
+  trip={trip}
+  selectedHotel={selectedHotel}
+  setSelectedHotel={setSelectedHotel}
 />
 
-  <select
-value={selectedHotel}
-onChange={(e)=>setSelectedHotel(e.target.value)}
-style={{
-width:"350px",
-padding:"12px",
-marginBottom:"15px",
-display:"block"
-}}
->
-
-<option value="">Select Hotel</option>
-
-{trip &&
-trip.hotels.map((hotel)=>(
-<option key={hotel.name} value={hotel.name}>
-{hotel.name}
-</option>
-))
-}
-
-</select>
-
-   <select
-value={selectedMealPlan}
-onChange={(e)=>setSelectedMealPlan(e.target.value)}
-style={{
-width:"350px",
-padding:"12px",
-marginBottom:"25px",
-display:"block"
-}}
->
-
-<option value="">Select Meal Plan</option>
-
-{trip &&
-trip.mealPlans.map((plan)=>(
-<option key={plan.type} value={plan.type}>
-{plan.type}
-</option>
-))
-}
-
-</select>
+   <MealPlanSelector
+    trip={trip}
+    selectedMealPlan={selectedMealPlan}
+    setSelectedMealPlan={setSelectedMealPlan}
+/>
 
       <button
 onClick={()=>{
