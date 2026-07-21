@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import whatsappTemplates from "../data/communication/whatsapp";
+import PageLayout from "../components/layout/PageLayout";
+import PageToolbar from "../components/layout/PageToolbar";
 
 import {
   getFavorites,
@@ -107,13 +109,23 @@ export default function WhatsAppGenerator() {
   }
 
   return (
+  <PageLayout title="WhatsApp Generator">
+    <PageToolbar
+      title="WhatsApp Generator"
+      subtitle="Generate professional WhatsApp messages for your travel customers."
+      current="whatsapp"
+    />
+
     <div
       style={{
         maxWidth: 800,
-        margin: "30px auto",
+        margin: "0 auto",
+        background: "#ffffff",
+        padding: "30px",
+        borderRadius: "16px",
+        boxShadow: "0 5px 18px rgba(0,0,0,.08)",
       }}
     >
-      <h1>💬 WhatsApp Generator</h1>
 
       <label>Language</label>
 
@@ -225,5 +237,6 @@ export default function WhatsAppGenerator() {
         copyMessage={copyMessage}
       />
     </div>
+    </PageLayout>
   );
 }

@@ -6,7 +6,8 @@ import ItinerarySelector from "../components/quote/ItinerarySelector";
 import CustomerForm from "../components/quote/CustomerForm";
 import { addHeader } from "../components/pdf/Header";
 import { useState } from "react";
-import Layout from "../components/Layout";
+import PageLayout from "../components/layout/PageLayout";
+import PageToolbar from "../components/layout/PageToolbar";
 import itineraries from "../data/itineraries";
 import jsPDF from "jspdf";
 
@@ -288,13 +289,13 @@ trip.notes.forEach((item) => {
   doc.save(`Quotation_${customer}.pdf`);
 };
   return (
-    <Layout title="💰 Quote Builder">
+    <PageLayout title="Quote Builder">
 
-      <h1>💰 Quote Builder</h1>
-
-      <p style={{ fontSize: "18px", marginBottom: "30px" }}>
-        Generate quotations in seconds.
-      </p>
+  <PageToolbar
+    title="Quote Builder"
+    subtitle="Create professional quotations in seconds."
+    current="quote"
+  />
 <ItinerarySelector
   itineraries={itineraries}
   selectedTrip={selectedTrip}
@@ -426,6 +427,6 @@ cursor:"pointer"
 
 )}
 
-    </Layout>
+    </PageLayout>
   );
 }

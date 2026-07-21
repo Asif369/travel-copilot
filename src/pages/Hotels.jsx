@@ -1,62 +1,85 @@
-import Layout from "../components/Layout";
 import { useState } from "react";
+
+import PageLayout from "../components/layout/PageLayout";
+import PageToolbar from "../components/layout/PageToolbar";
 
 import hotels from "../data/hotels";
 
 export default function Hotels() {
   const [search, setSearch] = useState("");
 
-  const filtered = hotels.filter(h =>
-    h.name.toLowerCase().includes(search.toLowerCase())
+  const filtered = hotels.filter((hotel) =>
+    hotel.name.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
-  <Layout title="🏨 Hotels">
-
-      <h1>🏨 Hotels</h1>
-
-      <input
-        type="text"
-        placeholder="Search hotel..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        style={{
-          padding: 12,
-          width: "350px",
-          marginBottom: 30,
-          fontSize: 16
-        }}
+    <PageLayout title="Hotels">
+      <PageToolbar
+        title="Hotels"
+        subtitle="Browse and search hotel information for your travel packages."
+        current="hotels"
       />
 
-      {filtered.map((hotel, index) => (
+      <div
+        style={{
+          background: "#ffffff",
+          padding: "30px",
+          borderRadius: "16px",
+          boxShadow: "0 5px 18px rgba(0,0,0,.08)",
+          marginBottom: "30px",
+        }}
+      >
+        <input
+          type="text"
+          placeholder="🔍 Search hotel..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          style={{
+            width: "100%",
+            maxWidth: "450px",
+            padding: "14px 16px",
+            fontSize: "16px",
+            border: "1px solid #d1d5db",
+            borderRadius: "10px",
+            outline: "none",
+          }}
+        />
+      </div>
 
+      {filtered.map((hotel, index) => (
         <div
           key={index}
           style={{
-            background: "white",
-            padding: 20,
-            borderRadius: 10,
-            marginBottom: 20,
-            boxShadow: "0 2px 10px rgba(0,0,0,0.2)"
+            background: "#ffffff",
+            padding: "24px",
+            borderRadius: "16px",
+            marginBottom: "24px",
+            boxShadow: "0 5px 18px rgba(0,0,0,.08)",
           }}
         >
+          <h2
+            style={{
+              marginTop: 0,
+              marginBottom: "20px",
+              color: "#2563eb",
+            }}
+          >
+            🏨 {hotel.name}
+          </h2>
 
-          <h2 style={{ color: "#1976d2" }}>{hotel.name}</h2>
+          <p><strong>⭐ Stars:</strong> {hotel.stars}</p>
 
-<p><strong>⭐ Stars:</strong> {hotel.stars}</p>
+          <p><strong>📍 City:</strong> {hotel.city}</p>
 
-<p><strong>📍 City:</strong> {hotel.city}</p>
+          <p><strong>🍽 Meal Plan:</strong> {hotel.meal}</p>
 
-<p><strong>🍽 Meal Plan:</strong> {hotel.meal}</p>
+          <p><strong>🕑 Check-in:</strong> {hotel.checkin}</p>
 
-<p><strong>🕑 Check-in:</strong> {hotel.checkin}</p>
+          <p><strong>🕛 Check-out:</strong> {hotel.checkout}</p>
 
-<p><strong>🕛 Check-out:</strong> {hotel.checkout}</p>
-
-<button
-  onClick={() => {
-    navigator.clipboard.writeText(
-`Hotel: ${hotel.name}
+          <button
+            onClick={() => {
+              navigator.clipboard.writeText(`Hotel: ${hotel.name}
 
 Stars: ${hotel.stars}
 
@@ -66,28 +89,26 @@ Meal Plan: ${hotel.meal}
 
 Check-in: ${hotel.checkin}
 
-Check-out: ${hotel.checkout}`
-    );
+Check-out: ${hotel.checkout}`);
 
-    alert("Hotel copied!");
-  }}
-  style={{
-    marginTop:20,
-    padding:"10px 20px",
-    border:"none",
-    borderRadius:8,
-    background:"#1976d2",
-    color:"white",
-    cursor:"pointer"
-  }}
->
-📋 Copy Hotel Details
-</button>
-
+              alert("Hotel copied!");
+            }}
+            style={{
+              marginTop: "20px",
+              padding: "12px 22px",
+              border: "none",
+              borderRadius: "10px",
+              background: "#2563eb",
+              color: "#ffffff",
+              cursor: "pointer",
+              fontWeight: "600",
+              fontSize: "15px",
+            }}
+          >
+            📋 Copy Hotel Details
+          </button>
         </div>
-
       ))}
-
-    </Layout>
+    </PageLayout>
   );
 }
