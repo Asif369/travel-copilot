@@ -1,3 +1,4 @@
+import TravelDocumentStudio from "./pages/TravelDocumentStudio";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import InquiryAnalyzer from "./pages/InquiryAnalyzer";
@@ -40,6 +41,7 @@ function App() {
       <Route path="/itineraries" element={<Itineraries />} />
 
       <Route path="/settings" element={<Settings />} />
+      <Route path="/documents" element={<TravelDocumentStudio />} />
     </Routes>
   );
 }

@@ -11,6 +11,7 @@ import {
   Route,
   Settings,
   FileText,
+  FileImage,
 } from "lucide-react";
 
 import styles from "./Sidebar.module.css";
@@ -31,26 +32,31 @@ const sections = [
 },
     ],
   },
-  {
-    title: "TOOLS",
-    items: [
-      {
-        label: "Quote Builder",
-        icon: FileText,
-        path: "/quote",
-      },
-      {
-        label: "WhatsApp",
-        icon: MessageCircle,
-        path: "/whatsapp",
-      },
-      {
-        label: "Email",
-        icon: Mail,
-        path: "/email",
-      },
-    ],
-  },
+ {
+  title: "TOOLS",
+  items: [
+    {
+      label: "Quote Builder",
+      icon: FileText,
+      path: "/quote",
+    },
+    {
+      label: "Document Studio",
+      icon: FileImage,
+      path: "/documents",
+    },
+    {
+      label: "WhatsApp",
+      icon: MessageCircle,
+      path: "/whatsapp",
+    },
+    {
+      label: "Email",
+      icon: Mail,
+      path: "/email",
+    },
+  ],
+},
   {
     title: "KNOWLEDGE",
     items: [

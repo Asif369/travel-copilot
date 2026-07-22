@@ -10,11 +10,11 @@ const actions = [
     description: "Analyze customer enquiry",
   },
   {
-    title: "Quote Builder",
-    icon: "🧳",
-    path: "/quote",
-    description: "Create quotations",
-  },
+  title: "Document Studio",
+  icon: "📄",
+  path: "/documents",
+  description: "Create premium travel documents",
+},
   {
     title: "WhatsApp",
     icon: "💬",

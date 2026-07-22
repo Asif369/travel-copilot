@@ -1,16 +1,67 @@
-export const addHeader = (doc) => {
+// src/components/pdf/Header.js
 
-  doc.setFillColor(25,118,210);
-  doc.rect(0,0,210,30,"F");
+import { PDF_THEME } from "./Theme";
 
-  doc.setTextColor(255,255,255);
+export function addHeader(doc) {
+  const { colors, fonts, page } = PDF_THEME;
 
-  doc.setFontSize(22);
-  doc.text("AFAQ TRAVEL",20,18);
+  // ===========================
+  // Top Blue Banner
+  // ===========================
+  doc.setFillColor(...colors.primary);
+  doc.rect(0, 0, page.width, 32, "F");
 
-  doc.setFontSize(10);
-  doc.text("Professional Travel Quotation",20,25);
+  // ===========================
+  // Company Name
+  // ===========================
+  doc.setTextColor(...colors.white);
+  doc.setFontSize(fonts.title);
+  doc.setFont("helvetica", "bold");
 
-  doc.setTextColor(0,0,0);
+  doc.text("AFAQ TRAVEL & TOURISM", 20, 16);
 
-};
+  // ===========================
+  // Tagline
+  // ===========================
+  doc.setFontSize(9);
+  doc.setFont("helvetica", "normal");
+
+  doc.text(
+    "Creating Memorable Journeys Across Oman",
+    20,
+    24
+  );
+
+  // ===========================
+  // Contact Details
+  // ===========================
+  doc.setFontSize(8);
+
+  doc.text(
+    "www.afaqtourism.com",
+    135,
+    13
+  );
+
+  doc.text(
+    "info@afaqtourism.com",
+    135,
+    19
+  );
+
+  doc.text(
+    "+968 XXXXXXXX",
+    135,
+    25
+  );
+
+  // ===========================
+  // Decorative Line
+  // ===========================
+  doc.setDrawColor(...colors.primary);
+  doc.setLineWidth(0.8);
+
+  doc.line(15, 35, 195, 35);
+
+  doc.setTextColor(...colors.black);
+}

@@ -2,13 +2,25 @@ import { Link } from "react-router-dom";
 
 const menu = [
   { name: "Dashboard", path: "/" },
+
   { name: "Hotels", path: "/hotels" },
+
   { name: "Tours", path: "/tours" },
+
   { name: "Activities", path: "/activities" },
+
   { name: "Excursions", path: "/excursions" },
+
   { name: "Knowledge Base", path: "/knowledge" },
+
+  { name: "Travel Document Studio", path: "/documents" },
+
+  { name: "Itinerary Library", path: "/itineraries" },
+
   { name: "Email Generator", path: "/email" },
+
   { name: "WhatsApp Generator", path: "/whatsapp" },
+
   { name: "Settings", path: "/settings" },
 ];
 
