@@ -1,0 +1,71 @@
+.preview-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* ===========================
+   Gray Workspace
+=========================== */
+
+.canvas-area {
+  background: #e9edf4;
+  border: 1px solid #d8dee9;
+  border-radius: 18px;
+
+  min-height: calc(100vh - 210px);
+
+  padding: 32px;
+
+  overflow: auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ===========================
+   Paper Shadow
+=========================== */
+
+.paper-shadow {
+  box-shadow:
+    0 12px 40px rgba(15, 23, 42, .12);
+}
+
+/* ===========================
+   A4 Paper
+=========================== */
+
+.a4-paper {
+  width: min(210mm, 100%);
+  min-height: 297mm;
+
+  background: #fff;
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width:1400px){
+
+  .canvas-area{
+    padding:32px;
+  }
+
+}
+
+@media (max-width:900px){
+
+  .canvas-area{
+
+    padding:18px;
+
+  }
+
+}

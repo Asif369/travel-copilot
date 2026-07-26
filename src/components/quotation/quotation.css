@@ -1,0 +1,115 @@
+.quotation-document {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 32px;
+  overflow: hidden;
+}
+.quotation-section{
+    margin-top:35px;
+}
+
+.quotation-section h2{
+    color:#004b87;
+    margin-bottom:20px;
+    border-bottom:2px solid #ececec;
+    padding-bottom:8px;
+    font-size:26px;
+}
+
+.quotation-meta{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:25px;
+
+    font-size:15px;
+
+}
+
+.quotation-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.quotation-table tr{
+
+    border-bottom:1px solid #f2f2f2;
+
+}
+
+.quotation-table td{
+
+    padding:12px 6px;
+
+}
+
+.label{
+
+    width:230px;
+
+    font-weight:700;
+
+}
+
+.value{
+
+    color:#444;
+
+}
+
+.day-card{
+
+    margin-top:30px;
+
+    border-bottom:1px solid #ececec;
+
+    padding-bottom:25px;
+
+}
+
+.day-card:last-child{
+
+    border:none;
+
+}
+
+.day-card h3{
+
+    color:#004b87;
+
+    margin-bottom:8px;
+
+}
+
+.day-card h4{
+
+    margin-bottom:10px;
+
+}
+
+.day-card p{
+
+    line-height:1.7;
+
+    color:#555;
+
+}
+
+.day-card ul{
+
+    margin-top:10px;
+
+    padding-left:20px;
+
+}
+
+.day-card li{
+
+    margin-bottom:6px;
+
+}

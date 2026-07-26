@@ -1,0 +1,39 @@
+.workspace {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+
+  gap: 28px;
+
+  align-items: start;
+}
+
+/* -------------------------------
+   LEFT PANEL
+-------------------------------- */
+
+.workspace-sidebar {
+  min-width: 0;
+}
+
+/* -------------------------------
+   RIGHT PANEL
+-------------------------------- */
+
+.workspace-content {
+  min-width: 0;
+}
+
+/* -------------------------------
+   RESPONSIVE
+-------------------------------- */
+
+@media (max-width: 1200px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-sidebar,
+  .workspace-content {
+    width: 100%;
+  }
+}

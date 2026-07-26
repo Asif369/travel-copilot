@@ -1,7 +1,7 @@
 import {
   Bell,
-  Search,
   CalendarDays,
+  Search,
 } from "lucide-react";
 
 import styles from "./Header.module.css";
@@ -16,14 +16,17 @@ export default function Header({ title }) {
 
   return (
     <header className={styles.header}>
-      <div>
-        <h1 className={styles.title}>{title}</h1>
+      <div className={styles.left}>
+        <h1 className={styles.title} title={title}>
+          {title}
+        </h1>
+
         <p className={styles.subtitle}>
           Welcome back! Ready to build another amazing trip?
         </p>
       </div>
 
-      <div className={styles.actions}>
+      <div className={styles.right}>
         <div className={styles.search}>
           <Search size={18} />
 
@@ -35,10 +38,14 @@ export default function Header({ title }) {
 
         <div className={styles.date}>
           <CalendarDays size={18} />
+
           <span>{today}</span>
         </div>
 
-        <button className={styles.notification}>
+        <button
+          className={styles.notification}
+          aria-label="Notifications"
+        >
           <Bell size={20} />
         </button>
 
@@ -47,8 +54,9 @@ export default function Header({ title }) {
             A
           </div>
 
-          <div>
+          <div className={styles.userInfo}>
             <h4>Asif</h4>
+
             <p>Reservation Executive</p>
           </div>
         </div>

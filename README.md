@@ -1,16 +1,179 @@
-# React + Vite
+# TahMum TravelOS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### From Inquiry to Departure.
 
-Currently, two official plugins are available:
+TahMum TravelOS is a modern AI-powered Travel Operations System designed to help travel agencies manage the complete reservation lifecycle from inquiry to departure.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Vision
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+TahMum TravelOS is not just a quotation generator.
 
-## Expanding the ESLint configuration
+It is being developed as a complete Travel Operating System for travel agencies, tour operators, and destination management companies.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The goal is to provide one unified workspace where reservation executives can create quotations, build itineraries, manage suppliers, communicate with customers, and generate operational documents.
+
+---
+
+## Current Modules
+
+### Reservation Workspace
+
+- Customer Information
+- Trip Details
+- Accommodation Editor
+- Live Document Preview
+
+### Pricing Engine
+
+- Hotel Rate Lookup
+- Dynamic Room Types
+- Meal Plans
+- Occupancy
+- Multiple Hotels
+
+### Quotation Preview
+
+- Company Header
+- Package Details
+- Accommodation
+- Pricing
+- Itinerary
+
+---
+
+## Upcoming Modules
+
+- Itinerary Builder
+- Transfer Management
+- Activities & Excursions
+- Restaurant Management
+- Guide Assignment
+- Vehicle Management
+- Supplier Management
+- Costing Engine
+- Voucher Generator
+- PDF Export
+- Email Generator
+- WhatsApp Generator
+- AI Knowledge Base
+- CRM
+- Dashboard
+- Reports
+
+---
+
+## Technology Stack
+
+- React
+- Vite
+- JavaScript (ES6)
+- CSS3
+
+Future roadmap:
+
+- AWS Amplify
+- OpenAI API
+- PostgreSQL
+- Authentication
+- Cloud Storage
+
+---
+
+## Project Structure
+
+```text
+src/
+
+components/
+common/
+communication/
+documentStudio/
+itinerary/
+layout/
+quotation/
+
+data/
+
+services/
+document/
+pricing/
+
+pages/
+
+utils/
+```
+
+---
+
+## Architecture
+
+```text
+Reservation Workspace
+            │
+            ▼
+     Trip Document
+            │
+            ▼
+     Preview Renderer
+            │
+            ▼
+ PDF / Email / WhatsApp
+```
+
+The Trip Document is the single source of truth.
+
+Every module reads from the same document.
+
+---
+
+## Roadmap
+
+### Phase 1
+
+- Reservation Workspace
+- Accommodation Module
+- Itinerary Builder
+
+### Phase 2
+
+- Transfers
+- Activities
+- Restaurants
+- Guides
+
+### Phase 3
+
+- Costing Engine
+- Supplier Costs
+- Profit Calculation
+
+### Phase 4
+
+- PDF Generator
+- Voucher Generator
+
+### Phase 5
+
+- AI Knowledge Base
+- Email Generator
+- WhatsApp Generator
+
+### Phase 6
+
+- CRM
+- Dashboard
+- Reports
+
+---
+
+## Developed By
+
+**TahMum TravelOS**
+
+Inspired by the names **Tahseen** and **Mumtaz**.
+
+**Tagline**
+
+> **From Inquiry to Departure.**

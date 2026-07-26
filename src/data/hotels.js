@@ -45,7 +45,12 @@ const hotels = [
 
     category: "Luxury",
 
-    meals: ["BB"],
+   meals: [
+    "BB",
+    "HB",
+    "FB",
+    "AI"
+],
 
     roomTypes: [
       "Deluxe",

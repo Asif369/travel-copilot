@@ -3,7 +3,6 @@ import styles from "./PageToolbar.module.css";
 
 export default function PageToolbar({
   title,
-  subtitle,
   current,
 }) {
   const actions = [
@@ -19,7 +18,7 @@ export default function PageToolbar({
     },
     {
       key: "quote",
-      label: "🧳 Quote Builder",
+      label: "🧳 Quote",
       path: "/quote",
     },
     {
@@ -61,19 +60,28 @@ export default function PageToolbar({
 
   return (
     <>
-      <div className={styles.breadcrumb}>
-        <Link to="/" className={styles.homeLink}>
+      <nav className={styles.breadcrumb}>
+        <Link
+          to="/"
+          className={styles.homeLink}
+        >
           🏠 Home
         </Link>
 
         <span className={styles.separator}>›</span>
 
-        <span>{title}</span>
-      </div>
+        <span className={styles.currentPage}>
+          {title}
+        </span>
+      </nav>
 
-      <div className={styles.navigationCard}>
-        <div className={styles.navigationTitle}>
-          Quick Navigation
+      <section className={styles.navigationCard}>
+        <div className={styles.navigationHeader}>
+          <h3>Quick Navigation</h3>
+
+          <span>
+            Switch between Travel Copilot modules
+          </span>
         </div>
 
         <div className={styles.actions}>
@@ -82,20 +90,16 @@ export default function PageToolbar({
               key={action.key}
               to={action.path}
               className={`${styles.action} ${
-                current === action.key ? styles.active : ""
+                current === action.key
+                  ? styles.active
+                  : ""
               }`}
             >
               {action.label}
             </Link>
           ))}
         </div>
-      </div>
-
-      <div className={styles.header}>
-        <h1>{title}</h1>
-
-        {subtitle && <p>{subtitle}</p>}
-      </div>
+      </section>
     </>
   );
 }

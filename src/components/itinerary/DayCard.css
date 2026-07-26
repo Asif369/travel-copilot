@@ -1,0 +1,22 @@
+.day-card{
+    margin-bottom:32px;
+}
+
+.day-card:last-child{
+    margin-bottom:0;
+}
+
+.day-card h3{
+    font-size:34px;
+    color:#00539B;
+    margin-bottom:10px;
+}
+
+.day-card h4{
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+.day-card p{
+    line-height:1.8;
+}

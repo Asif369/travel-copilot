@@ -1,0 +1,40 @@
+.quotation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  border-bottom: 2px solid #d6d6d6;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
+
+.quotation-header > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.quotation-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #004b87;
+  word-break: break-word;
+}
+
+.quotation-header p {
+  margin: 4px 0;
+  color: #666;
+}
+
+.company-details {
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 14px;
+}
+
+.company-details p {
+  white-space: nowrap;
+}
