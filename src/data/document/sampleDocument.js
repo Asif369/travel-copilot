@@ -174,6 +174,21 @@ const sampleDocument = {
       text: "All services are subject to availability at the time of confirmation.",
     },
   ],
+
+  termsAndConditions: [
+  {
+    id: 1,
+    text: "All bookings are subject to availability at the time of confirmation.",
+  },
+  {
+    id: 2,
+    text: "A valid passport with at least six months validity is required.",
+  },
+  {
+    id: 3,
+    text: "Any amendment after confirmation may incur additional charges.",
+  },
+],
 };
 
 export default sampleDocument;

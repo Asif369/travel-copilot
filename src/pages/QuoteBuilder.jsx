@@ -1,432 +1,170 @@
-
-import MealPlanSelector from "../components/quote/MealPlanSelector";
-import HotelSelector from "../components/quote/HotelSelector";
-import DestinationDisplay from "../components/quote/DestinationDisplay";
-import ItinerarySelector from "../components/quote/ItinerarySelector";
-import CustomerForm from "../components/quote/CustomerForm";
-import { addHeader } from "../components/pdf/Header";
-import { useState } from "react";
 import PageLayout from "../components/layout/PageLayout";
 import PageToolbar from "../components/layout/PageToolbar";
-import itineraries from "../data/itineraries";
-import jsPDF from "jspdf";
+
+import CustomerForm from "../components/quote/CustomerForm";
+import DestinationDisplay from "../components/quote/DestinationDisplay";
+import HotelSelector from "../components/quote/HotelSelector";
+import MealPlanSelector from "../components/quote/MealPlanSelector";
+import ItinerarySelector from "../components/quote/ItinerarySelector";
+
+import useQuoteBuilder from "../hooks/useQuoteBuilder";
 
 export default function QuoteBuilder() {
-    const [customer, setCustomer] = useState("");
-const [destination, setDestination] = useState("");
-const [hotel, setHotel] = useState("");
-const [meal, setMeal] = useState("");
-const [selectedHotel, setSelectedHotel] = useState("");
-const [selectedMealPlan, setSelectedMealPlan] = useState("");
-const [quote, setQuote] = useState("");
-const [selectedTrip, setSelectedTrip] = useState("");
-const trip = itineraries.find(
-  (t) => t.id === Number(selectedTrip)
-);
-const selectedHotelData =
-trip?.hotels.find(
-(h) => h.name === selectedHotel
-);
+  const {
+    itineraries,
 
-const selectedMealData =
-trip?.mealPlans.find(
-(m) => m.type === selectedMealPlan
-);
-const hotelPrice =
-selectedHotelData
-? selectedHotelData.pricePerPerson
-: 0;
+    customer,
+    setCustomer,
 
-let mealSupplement = 0;
+    selectedTrip,
+    setSelectedTrip,
 
-if (selectedMealData && selectedHotelData) {
+    selectedHotel,
+    setSelectedHotel,
 
-const hotelName = selectedHotelData.name;
+    selectedMealPlan,
+    setSelectedMealPlan,
 
-if (hotelName.includes("Juweira"))
-mealSupplement = selectedMealData.juweira;
+    trip,
 
-else if (hotelName.includes("Fanar"))
-mealSupplement = selectedMealData.fanar;
+    quote,
 
-else if (hotelName.includes("Hilton"))
-mealSupplement = selectedMealData.hilton;
+    hotelPrice,
+    mealSupplement,
+    totalPrice,
 
-else if (hotelName.includes("Ramada"))
-mealSupplement = selectedMealData.ramada;
+    generateQuote,
+    generatePDF,
+    copyQuote,
+  } = useQuoteBuilder();
 
-else if (hotelName.includes("Golden"))
-mealSupplement = selectedMealData.goldenTulip;
-
-else if (hotelName.includes("Crowne"))
-mealSupplement = selectedMealData.crowne;
-
-}
-
-const totalPrice =
-hotelPrice + mealSupplement;
-
-const generatePDF = () => {
-  const doc = new jsPDF();
-  const pageHeight = doc.internal.pageSize.getHeight();
-
-const checkPageBreak = (requiredSpace = 20) => {
-
-  if (y + requiredSpace > pageHeight - 20) {
-
-
-    doc.addPage();
-addHeader(doc)
-    y = 40;
-
-  }
-
-};
-
-  // ===== HEADER =====
-addHeader(doc);
-// ===== Quotation Details =====
-const quotationNo = "QT-" + Date.now().toString().slice(-6);
-const today = new Date().toLocaleDateString();
-
-doc.setFontSize(11);
-
-doc.text(`Quotation No: ${quotationNo}`, 20, 40);
-doc.text(`Date: ${today}`, 140, 40);
-
-  doc.setFontSize(12);
-// ===== PACKAGE DETAILS =====
-doc.setFillColor(240, 240, 240);
-doc.rect(15, 47, 180, 8, "F");
-
-doc.setFontSize(13);
-doc.setTextColor(25, 118, 210);
-doc.text("PACKAGE DETAILS", 20, 55);
-
-doc.setTextColor(0, 0, 0);
-
-let y = 70;
-const lineGap = 10;
-
-doc.text(`Customer: ${customer}`, 20, y);
-y += lineGap;
-
-doc.text(`Destination: ${trip.destination}`, 20, y);
-y += lineGap;
-
-doc.text(`Package: ${trip.title}`, 20, y);
-y += lineGap;
-
-doc.text(`Duration: ${trip.duration}`, 20, y);
-y += 15;
-
-// ===== ACCOMMODATION =====
-
-doc.setFillColor(245, 245, 245);
-doc.roundedRect(15, y, 180, 45, 3, 3, "F");
-
-doc.setFontSize(13);
-doc.setTextColor(25, 118, 210);
-doc.text("ACCOMMODATION", 20, y + 8);
-
-doc.setTextColor(0, 0, 0);
-doc.setFontSize(11);
-
-doc.text(`Hotel: ${selectedHotel}`, 20, y + 18);
-
-doc.text(`Meal Plan: ${selectedMealPlan}`, 20, y + 26);
-
-doc.text(`Room Price: USD ${hotelPrice}`, 110, y + 18);
-
-doc.text(`Meal Supplement: USD ${mealSupplement}`, 110, y + 26);
-
-// Move below the card
-y += 55;
-const total = hotelPrice + mealSupplement;
-
-// ===== PRICE SUMMARY =====
-
-doc.setFillColor(25, 118, 210);
-doc.roundedRect(15, y, 180, 28, 3, 3, "F");
-
-doc.setTextColor(255, 255, 255);
-
-doc.setFontSize(12);
-doc.text("TOTAL PACKAGE PRICE", 55, y + 10);
-
-doc.setFontSize(20);
-doc.text(`USD ${total} PER PERSON`, 38, y + 22);
-
-// Return to black text
-doc.setTextColor(0, 0, 0);
-
-// Move below the box
-y += 40;
-
-doc.setFontSize(16);
-doc.text("ITINERARY", 20, y);
-
-y += 10;
-
-doc.setFontSize(11);
-trip.itinerary.forEach((day) => {
-    checkPageBreak(55);
-
-  // DAY
-  doc.setFontSize(13);
-  doc.setTextColor(25,118,210);
-  doc.text(`DAY ${day.day}`, 20, y);
-
-  y += 3;
-
-  doc.setDrawColor(200);
-  doc.line(20, y, 70, y);
-
-  y += 8;
-
-  // TITLE
-  doc.setFontSize(12);
-  doc.setTextColor(0,0,0);
-  doc.text(day.title, 20, y);
-
-  y += 8;
-
-  // DESCRIPTION
-  doc.setFontSize(10);
-
-  const description = doc.splitTextToSize(day.description, 170);
-
-  doc.text(description, 20, y);
-
-  y += description.length * 5;
-
-  y += 5;
-
-  // HIGHLIGHTS
-  doc.setFontSize(10);
-  doc.setTextColor(25,118,210);
-  doc.text("Highlights", 20, y);
-
-  y += 6;
-
-  doc.setTextColor(0,0,0);
-
-  day.highlights.forEach((item) => {
-
-    doc.text(`• ${item}`, 25, y);
-
-    y += 5;
-
-  });
-
-  y += 8;
-
-});
-// ==========================
-// INCLUSIONS
-// ==========================
-checkPageBreak(55);
-doc.setFontSize(13);
-doc.setTextColor(25,118,210);
-doc.text("INCLUSIONS", 20, y);
-
-y += 8;
-
-doc.setFontSize(10);
-doc.setTextColor(0,0,0);
-
-trip.inclusions.forEach((item) => {
-
-  doc.text(`✓ ${item}`, 25, y);
-
-  y += 6;
-
-});
-
-y += 8;
-// ==========================
-// EXCLUSIONS
-// ==========================
-checkPageBreak(55);
-doc.setFontSize(13);
-doc.setTextColor(25,118,210);
-doc.text("EXCLUSIONS", 20, y);
-
-y += 8;
-
-doc.setFontSize(10);
-doc.setTextColor(0,0,0);
-
-trip.exclusions.forEach((item) => {
-
-  doc.text(`✗ ${item}`, 25, y);
-
-  y += 6;
-
-});
-
-y += 8;
-// ==========================
-// IMPORTANT NOTES
-// ==========================
-
-doc.setFontSize(13);
-doc.setTextColor(25,118,210);
-doc.text("IMPORTANT NOTES", 20, y);
-
-y += 8;
-
-doc.setFontSize(10);
-doc.setTextColor(0,0,0);
-
-trip.notes.forEach((item) => {
-
-  doc.text(`• ${item}`, 25, y);
-
-  y += 6;
-
-});
-  doc.save(`Quotation_${customer}.pdf`);
-};
   return (
     <PageLayout title="Quote Builder">
 
-  <PageToolbar
-    title="Quote Builder"
-    subtitle="Create professional quotations in seconds."
-    current="quote"
-  />
-<ItinerarySelector
-  itineraries={itineraries}
-  selectedTrip={selectedTrip}
-  setSelectedTrip={setSelectedTrip}
-/>
+      <PageToolbar
+        title="Quote Builder"
+        subtitle="Create professional quotations in seconds."
+        current="quote"
+      />
+
+      <ItinerarySelector
+        itineraries={itineraries}
+        selectedTrip={selectedTrip}
+        setSelectedTrip={setSelectedTrip}
+      />
+
       <CustomerForm
-    customer={customer}
-    setCustomer={setCustomer}
-/>
+        customer={customer}
+        setCustomer={setCustomer}
+      />
 
       <DestinationDisplay trip={trip} />
 
-  <HotelSelector
-  trip={trip}
-  selectedHotel={selectedHotel}
-  setSelectedHotel={setSelectedHotel}
-/>
+      <HotelSelector
+        trip={trip}
+        selectedHotel={selectedHotel}
+        setSelectedHotel={setSelectedHotel}
+      />
 
-   <MealPlanSelector
-    trip={trip}
-    selectedMealPlan={selectedMealPlan}
-    setSelectedMealPlan={setSelectedMealPlan}
-/>
+      <MealPlanSelector
+        trip={trip}
+        selectedMealPlan={selectedMealPlan}
+        setSelectedMealPlan={setSelectedMealPlan}
+      />
 
-      <button
-onClick={()=>{
-const trip = itineraries.find(
-(t) => t.id === Number(selectedTrip)
-);
+      {/* ---------------- PRICE SUMMARY ---------------- */}
 
-if (!trip) {
-alert("Please select an itinerary.");
-return;
-}
+      {trip && (
+        <div
+          style={{
+            marginTop: 30,
+            background: "#fff",
+            padding: 20,
+            borderRadius: 12,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+          }}
+        >
+          <h2>Price Summary</h2>
 
-setQuote(`Dear ${customer},
+          <p>
+            <strong>Hotel:</strong> USD {hotelPrice}
+          </p>
 
-Thank you for contacting AFAQ Travel.
+          <p>
+            <strong>Meal Supplement:</strong> USD {mealSupplement}
+          </p>
 
-Destination:
-${trip.destination}
+          <hr />
 
-Package:
-${trip.title}
+          <h3>
+            Total: USD {totalPrice} per person
+          </h3>
+        </div>
+      )}
 
-Duration:
-${trip.duration}
+      {/* ---------------- ACTION BUTTONS ---------------- */}
 
-Hotel:
-${selectedHotel}
+      <div
+        style={{
+          display: "flex",
+          gap: 15,
+          marginTop: 30,
+          flexWrap: "wrap",
+        }}
+      >
+        <button
+          onClick={generateQuote}
+          style={buttonStyle("#1976d2")}
+        >
+          Generate Quote
+        </button>
 
-Hotel Price:
-USD ${hotelPrice}
+        <button
+          onClick={generatePDF}
+          style={buttonStyle("#28a745")}
+        >
+          Download PDF
+        </button>
+      </div>
 
-Meal Plan:
-${selectedMealPlan}
+      {/* ---------------- GENERATED QUOTE ---------------- */}
 
-Meal Supplement:
-USD ${mealSupplement}
+      {quote && (
+        <div
+          style={{
+            marginTop: 30,
+            background: "#fff",
+            padding: 20,
+            borderRadius: 12,
+            whiteSpace: "pre-wrap",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+          }}
+        >
+          <h3>Generated Quote</h3>
 
-Total Package Price:
-USD ${totalPrice} per person
+          <p>{quote}</p>
 
-Please let us know your preferred travel dates so we can prepare the final quotation.
-
-Best Regards,
-
-AFAQ Travel`);
-}}
-style={{
-padding:"14px 30px",
-border:"none",
-borderRadius:"8px",
-background:"#1976d2",
-color:"white",
-cursor:"pointer"
-}}
->
-Generate Quote
-</button>
-<button
-    onClick={generatePDF}
-    style={{
-        padding: "14px 30px",
-        border: "none",
-        borderRadius: "8px",
-        background: "#28a745",
-        color: "white",
-        cursor: "pointer",
-        marginLeft: "15px"
-    }}
->
-    Download PDF
-</button>
-{quote && (
-
-<div
-style={{
-marginTop:"30px",
-background:"#fff",
-padding:"20px",
-borderRadius:"12px",
-whiteSpace:"pre-wrap"
-}}
->
-
-<h3>Generated Quote</h3>
-
-<p>{quote}</p>
-
-<button
-onClick={()=>{
-navigator.clipboard.writeText(quote);
-alert("Quote copied!");
-}}
-style={{
-padding:"10px 20px",
-background:"#1976d2",
-color:"white",
-border:"none",
-borderRadius:"8px",
-cursor:"pointer"
-}}
->
-📋 Copy Quote
-</button>
-
-</div>
-
-)}
+          <button
+            onClick={copyQuote}
+            style={buttonStyle("#ff9800")}
+          >
+            📋 Copy Quote
+          </button>
+        </div>
+      )}
 
     </PageLayout>
   );
+}
+
+function buttonStyle(color) {
+  return {
+    padding: "14px 30px",
+    border: "none",
+    borderRadius: "8px",
+    background: color,
+    color: "white",
+    cursor: "pointer",
+    fontWeight: "bold",
+  };
 }

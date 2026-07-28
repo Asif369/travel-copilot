@@ -281,3 +281,46 @@ export function updateImportantNote(
     ),
   };
 }
+// ==========================
+// TERMS & CONDITIONS
+// ==========================
+
+export function addTerm(document) {
+  return {
+    ...document,
+
+    termsAndConditions: [
+      ...document.termsAndConditions,
+
+      {
+        id: Date.now(),
+        text: "",
+      },
+    ],
+  };
+}
+
+export function removeTerm(document, id) {
+  return {
+    ...document,
+
+    termsAndConditions: document.termsAndConditions.filter(
+      (term) => term.id !== id
+    ),
+  };
+}
+
+export function updateTerm(document, id, value) {
+  return {
+    ...document,
+
+    termsAndConditions: document.termsAndConditions.map((term) =>
+      term.id === id
+        ? {
+            ...term,
+            text: value,
+          }
+        : term
+    ),
+  };
+}
