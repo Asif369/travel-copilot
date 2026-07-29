@@ -103,5 +103,7 @@ export function calculateQuotation({
     sellingPrice,
   };
 }
-
+export function findHotelRate() {
+  return null;
+}
 export default calculateQuotation;
